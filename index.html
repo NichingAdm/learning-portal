@@ -32,6 +32,30 @@
 @media(max-width:360px){.header .brand{gap:10px}.header .brand-name{font-size:19px!important}.company-logo-crop{width:56px}.header .header-actions .btn{padding:7px 8px}}
 
 .hahow-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;margin-top:8px;padding:8px 12px;border:1px solid #8bbeb2;border-radius:8px;background:#e1f3ee;color:#174e45;font-size:13px;font-weight:750;text-align:center;text-decoration:none;line-height:1.35}.hahow-link:hover{background:#cfeae3;color:#103e36}.hahow-link:focus-visible{outline:2px solid #176456;outline-offset:3px}
+
+@media (max-width: 560px) {
+  .layout { padding-inline: clamp(12px, 4vw, 20px); }
+  .header .brand-copy { min-width: 0; flex-shrink: 1; }
+  .header .brand-name { overflow-wrap: anywhere; }
+  .domain-list, .quick { flex-wrap: wrap; overflow: visible; }
+  .domain-list .domain { max-width: 100%; }
+  .quick > span { flex-basis: 100%; }
+  .filterbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filterbar .category-field, .filterbar .more-btn { grid-column: 1 / -1; }
+  .filterbar .more-btn { justify-content: center; min-height: 44px; }
+  .filterbar select, .advanced select { width: 100%; min-width: 0; }
+  .resultbar .tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .resultbar .export-btn { grid-column: 1 / -1; justify-self: start; min-height: 44px; }
+  .tools .sort-label, .tools .select-wrap { min-width: 0; }
+  .tools .select-wrap, .tools select { width: 100%; }
+  .view-switch button { width: 38px; height: 38px; }
+  .page-buttons { flex-wrap: wrap; }
+  .tabbar { flex-wrap: wrap; gap: 8px 20px; }
+  .course-main, .course-action { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .advanced { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -50,7 +74,7 @@
 <nav class="tabbar" role="tablist" aria-label="瀏覽內容"><button class="tab" id="tabCourses" role="tab" aria-selected="true" aria-controls="coursePanel">課程總覽 <small id="courseTotal"></small></button><button class="tab" id="tabResources" role="tab" aria-selected="false" aria-controls="resourcePanel">訓練資源 <small id="resourceTotal"></small></button></nav>
 <section id="coursePanel" role="tabpanel" aria-labelledby="tabCourses"><div class="resultbar"><h2 id="resultCount" aria-live="polite">正在讀取課程</h2><div class="tools"><button class="btn export-btn" id="export" title="匯出目前全部篩選結果為 CSV，可用 Excel 開啟"><svg class="i"><use href="#i-download"/></svg>匯出結果</button><label class="sort-label" for="sort"><span>排序</span><span class="select-wrap"><select id="sort" aria-label="課程排序"><option value="date">開課日由近到遠</option><option value="reverse">開課日由遠到近</option><option value="fee">費用由低到高</option></select></span></label><div class="view-switch" aria-label="顯示方式"><button id="viewList" aria-label="清單檢視" aria-pressed="true"><svg class="i"><use href="#i-list"/></svg></button><button id="viewGrid" aria-label="卡片檢視" aria-pressed="false"><svg class="i"><use href="#i-grid"/></svg></button></div></div></div><div class="loading" id="loading" role="status">正在載入課程資料…</div><div id="courses" class="courses"></div><div id="empty" class="empty" hidden><svg class="i"><use href="#i-search"/></svg><h3 id="emptyTitle">還沒找到符合條件的課程</h3><p id="emptyText">試著減少篩選條件，或改用其他關鍵字。</p><button class="btn btn-primary" id="emptyReset">清除篩選</button><a class="btn" id="googleSearch" target="_blank" rel="noopener noreferrer">搜尋其他外訓課程</a></div><div id="pagination" class="pagination"><span id="range"></span><div id="pages" class="page-buttons" aria-label="分頁"></div><label class="sort-label" for="pageSize">每頁 <span class="select-wrap"><select id="pageSize"><option value="8">8 筆</option><option value="20">20 筆</option><option value="all">全部</option></select></span></label></div></section>
 <section id="resourcePanel" role="tabpanel" aria-labelledby="tabResources" hidden><div class="resultbar"><h2 id="resourceCount"></h2><span class="count-label">依左側領域篩選</span></div><div class="resource-list" id="resources"></div><div class="empty" id="resourceEmpty" hidden>此領域目前沒有收錄機構。</div></section>
-<footer class="site-footer"><p>課表更新日期：<span id="footerUpdated"></span>；個別報名狀態另行查核。定期更新：每週日。</p><p>本平台提供學習情報，不代表公司推薦或核准受訓。費用、資格、時數、日期及報名狀態，以主辦單位最新公告為準。</p><div class="footer-bottom"><span>利機企業｜人力發展部 Vicky #61133</span><span>2027 外訓學習情報 · 網站設計版本 v1.1.2</span></div></footer>
+<footer class="site-footer"><p>課表更新日期：<span id="footerUpdated"></span>；個別報名狀態另行查核。定期更新：每週日。</p><p>本平台提供學習情報，不代表公司推薦或核准受訓。費用、資格、時數、日期及報名狀態，以主辦單位最新公告為準。</p><div class="footer-bottom"><span>利機企業｜人力發展部 Vicky #61133</span><span>2027 外訓學習情報 · 網站設計版本 v1.1.3</span></div></footer>
 </main></div>
 <dialog id="detailDialog" aria-labelledby="detailTitle"><div class="dialog-head"><div><div class="provider-line" id="detailProvider"></div><h2 id="detailTitle"></h2></div><button class="close" type="button" data-close="detailDialog" aria-label="關閉課程資訊">×</button></div><div class="dialog-body"><dl class="details" id="detailFields"></dl><p class="detail-status" id="detailStatus"></p></div><div class="dialog-foot" id="detailActions"></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
