@@ -56,6 +56,28 @@
 @media (max-width: 380px) {
   .advanced { grid-template-columns: minmax(0, 1fr); }
 }
+
+@media (max-width: 560px) {
+  .header .brand-name { font-size: 23px !important; }
+  .header .brand-org { font-size: 13px; }
+  .intro h1 { font-size: clamp(27px, 7vw, 32px); line-height: 1.35; }
+  .intro p, .searchbox input, .searchbox .btn,
+  .filterbar label, .filterbar .field:not(.category-field) label, .filterbar select,
+  .filterbar .more-btn, .advanced label, .advanced input, .advanced select,
+  .tab, .sort-label select, .export-btn { font-size: 16px; }
+  .searchbox .btn, .filterbar select, .advanced input, .advanced select { min-height: 44px; }
+  .domain, .quick, .quick button, .hahow-link { font-size: 15px; }
+  .domain .num, .tab small, .calendar .month { font-size: 13px; }
+  .resultbar h2 { font-size: 16px; }
+  .resultbar strong { font-size: 23px; }
+  .course-title { font-size: 20px; line-height: 1.45; }
+  .provider-line, .metadata { font-size: 15px; line-height: 1.6; }
+  .badge { font-size: 14px; }
+  .course-link, .course-action .btn, .dialog-foot .btn { font-size: 16px; min-height: 44px; }
+  .resource h3 { font-size: 19px; }
+  .resource p, .resource a, .details dd { font-size: 16px; }
+  .details dt, .detail-status, .pagination, .page-buttons button, .site-footer { font-size: 14px; }
+}
 </style>
 </head>
 <body>
@@ -74,7 +96,7 @@
 <nav class="tabbar" role="tablist" aria-label="瀏覽內容"><button class="tab" id="tabCourses" role="tab" aria-selected="true" aria-controls="coursePanel">課程總覽 <small id="courseTotal"></small></button><button class="tab" id="tabResources" role="tab" aria-selected="false" aria-controls="resourcePanel">訓練資源 <small id="resourceTotal"></small></button></nav>
 <section id="coursePanel" role="tabpanel" aria-labelledby="tabCourses"><div class="resultbar"><h2 id="resultCount" aria-live="polite">正在讀取課程</h2><div class="tools"><button class="btn export-btn" id="export" title="匯出目前全部篩選結果為 CSV，可用 Excel 開啟"><svg class="i"><use href="#i-download"/></svg>匯出結果</button><label class="sort-label" for="sort"><span>排序</span><span class="select-wrap"><select id="sort" aria-label="課程排序"><option value="date">開課日由近到遠</option><option value="reverse">開課日由遠到近</option><option value="fee">費用由低到高</option></select></span></label><div class="view-switch" aria-label="顯示方式"><button id="viewList" aria-label="清單檢視" aria-pressed="true"><svg class="i"><use href="#i-list"/></svg></button><button id="viewGrid" aria-label="卡片檢視" aria-pressed="false"><svg class="i"><use href="#i-grid"/></svg></button></div></div></div><div class="loading" id="loading" role="status">正在載入課程資料…</div><div id="courses" class="courses"></div><div id="empty" class="empty" hidden><svg class="i"><use href="#i-search"/></svg><h3 id="emptyTitle">還沒找到符合條件的課程</h3><p id="emptyText">試著減少篩選條件，或改用其他關鍵字。</p><button class="btn btn-primary" id="emptyReset">清除篩選</button><a class="btn" id="googleSearch" target="_blank" rel="noopener noreferrer">搜尋其他外訓課程</a></div><div id="pagination" class="pagination"><span id="range"></span><div id="pages" class="page-buttons" aria-label="分頁"></div><label class="sort-label" for="pageSize">每頁 <span class="select-wrap"><select id="pageSize"><option value="8">8 筆</option><option value="20">20 筆</option><option value="all">全部</option></select></span></label></div></section>
 <section id="resourcePanel" role="tabpanel" aria-labelledby="tabResources" hidden><div class="resultbar"><h2 id="resourceCount"></h2><span class="count-label">依左側領域篩選</span></div><div class="resource-list" id="resources"></div><div class="empty" id="resourceEmpty" hidden>此領域目前沒有收錄機構。</div></section>
-<footer class="site-footer"><p>課表更新日期：<span id="footerUpdated"></span>；個別報名狀態另行查核。定期更新：每週日。</p><p>本平台提供學習情報，不代表公司推薦或核准受訓。費用、資格、時數、日期及報名狀態，以主辦單位最新公告為準。</p><div class="footer-bottom"><span>利機企業｜人力發展部 Vicky #61133</span><span>2027 外訓學習情報 · 網站設計版本 v1.1.3</span></div></footer>
+<footer class="site-footer"><p>課表更新日期：<span id="footerUpdated"></span>；個別報名狀態另行查核。定期更新：每週日。</p><p>本平台提供學習情報，不代表公司推薦或核准受訓。費用、資格、時數、日期及報名狀態，以主辦單位最新公告為準。</p><div class="footer-bottom"><span>利機企業｜人力發展部 Vicky #61133</span><span>2027 外訓學習情報 · 網站設計版本 v1.1.4</span></div></footer>
 </main></div>
 <dialog id="detailDialog" aria-labelledby="detailTitle"><div class="dialog-head"><div><div class="provider-line" id="detailProvider"></div><h2 id="detailTitle"></h2></div><button class="close" type="button" data-close="detailDialog" aria-label="關閉課程資訊">×</button></div><div class="dialog-body"><dl class="details" id="detailFields"></dl><p class="detail-status" id="detailStatus"></p></div><div class="dialog-foot" id="detailActions"></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
