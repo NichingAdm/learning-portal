@@ -104,8 +104,8 @@
   .layout-disclosure[open] > summary { margin-bottom: 10px; }
   .domain-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; overflow: visible; padding: 0; margin: 0; }
   .domain { width: 100%; min-width: 0; min-height: 44px; white-space: normal; font-size: 15px; }
-  .sidebar .hahow-link { min-height: 44px; }
-  .sidebar .hahow-entry { margin: 12px 0 0; padding: 0; }
+  .hahow-entry { margin: 24px 0 0; padding: 0; text-align: center; }
+  .hahow-entry .hahow-link { width: 100%; max-width: 360px; font-size: 15px; }
   .quick { flex-wrap: wrap; overflow: visible; margin: 12px 0 8px; }
   .quick > span { flex-basis: 100%; }
   .filterbar, .advanced { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -156,7 +156,7 @@
 <nav class="tabbar" role="tablist" aria-label="瀏覽內容"><button class="tab" id="tabCourses" role="tab" aria-selected="true" aria-controls="coursePanel">課程總覽 <small id="courseTotal"></small></button><button class="tab" id="tabResources" role="tab" aria-selected="false" aria-controls="resourcePanel">訓練資源 <small id="resourceTotal"></small></button></nav>
 <section id="coursePanel" role="tabpanel" aria-labelledby="tabCourses"><div class="resultbar"><h2 id="resultCount" aria-live="polite">正在讀取課程</h2><div class="tools"><button class="btn export-btn" id="export" title="匯出目前全部篩選結果為 CSV，可用 Excel 開啟"><svg class="i"><use href="#i-download"/></svg>匯出結果</button><label class="sort-label" for="sort"><span>排序</span><span class="select-wrap"><select id="sort" aria-label="課程排序"><option value="date">開課日由近到遠</option><option value="reverse">開課日由遠到近</option><option value="fee">費用由低到高</option></select></span></label><div class="view-switch" aria-label="顯示方式"><button id="viewList" aria-label="清單檢視" aria-pressed="true"><svg class="i"><use href="#i-list"/></svg></button><button id="viewGrid" aria-label="卡片檢視" aria-pressed="false"><svg class="i"><use href="#i-grid"/></svg></button></div></div></div><div class="loading" id="loading" role="status">正在載入課程資料…</div><div id="courses" class="courses"></div><div id="empty" class="empty" hidden><svg class="i"><use href="#i-search"/></svg><h3 id="emptyTitle">還沒找到符合條件的課程</h3><p id="emptyText">試著減少篩選條件，或改用其他關鍵字。</p><button class="btn btn-primary" id="emptyReset">清除篩選</button><a class="btn" id="googleSearch" target="_blank" rel="noopener noreferrer">搜尋其他外訓課程</a></div><div id="pagination" class="pagination"><span id="range"></span><div id="pages" class="page-buttons" aria-label="分頁"></div><label class="sort-label" for="pageSize">每頁 <span class="select-wrap"><select id="pageSize"><option value="8">8 筆</option><option value="20">20 筆</option><option value="all">全部</option></select></span></label></div></section>
 <section id="resourcePanel" role="tabpanel" aria-labelledby="tabResources" hidden><div class="resultbar"><h2 id="resourceCount"></h2><span class="count-label">依學習領域篩選</span></div><div class="resource-list" id="resources"></div><div class="empty" id="resourceEmpty" hidden>此領域目前沒有收錄機構。</div></section>
-<footer class="site-footer"><p>課表更新日期：<span id="footerUpdated"></span>；個別報名狀態另行查核。定期更新：每週日。</p><p>本平台提供學習情報，不代表公司推薦或核准受訓。費用、資格、時數、日期及報名狀態，以主辦單位最新公告為準。</p><div class="footer-bottom"><span>利機企業｜人力發展部 Vicky #61133</span><span class="footer-meta"><span class="views" hidden title="自 2026/12/18 啟用起累計，重複瀏覽可能再次計入"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>累計瀏覽次數<img alt="瀏覽計數" referrerpolicy="no-referrer" onload="this.parentElement.hidden=false" onerror="this.parentElement.hidden=true" src="https://hits.sh/nichingadm.github.io/learning-portal.svg?style=flat-square&amp;label=%20&amp;color=8d2439&amp;labelColor=8d2439"></span><span>2027 外訓學習情報 · 網站設計版本 v1.2.1</span></span></div></footer>
+<footer class="site-footer"><p>課表更新日期：<span id="footerUpdated"></span>；個別報名狀態另行查核。定期更新：每週日。</p><p>本平台提供學習情報，不代表公司推薦或核准受訓。費用、資格、時數、日期及報名狀態，以主辦單位最新公告為準。</p><div class="footer-bottom"><span>利機企業｜人力發展部 Vicky #61133</span><span class="footer-meta"><span class="views" hidden title="自 2026/12/18 啟用起累計，重複瀏覽可能再次計入"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>累計瀏覽次數<img alt="瀏覽計數" referrerpolicy="no-referrer" onload="this.parentElement.hidden=false" onerror="this.parentElement.hidden=true" src="https://hits.sh/nichingadm.github.io/learning-portal.svg?style=flat-square&amp;label=%20&amp;color=8d2439&amp;labelColor=8d2439"></span><span>2027 外訓學習情報 · 網站設計版本 v1.2.2</span></span></div></footer>
 </main></div>
 <dialog id="detailDialog" aria-labelledby="detailTitle"><div class="dialog-head"><div><div class="provider-line" id="detailProvider"></div><h2 id="detailTitle"></h2></div><button class="close" type="button" data-close="detailDialog" aria-label="關閉課程資訊">×</button></div><div class="dialog-body"><dl class="details" id="detailFields"></dl><p class="detail-status" id="detailStatus"></p></div><div class="dialog-foot" id="detailActions"></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -247,9 +247,11 @@ function adaptPortalLayout(isMobile) {
   const quick = document.querySelector('.quick');
   if (isMobile) {
     filters.after(sidebar);
+    $('resourcePanel').after(document.querySelector('.hahow-entry'));
     filterPanel.querySelector('summary').after(quick);
   } else {
     $('main').before(sidebar);
+    sidebar.append(document.querySelector('.hahow-entry'));
     filters.before(quick);
   }
   filterPanel.open = !isMobile;
